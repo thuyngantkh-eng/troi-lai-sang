@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản trị viên – Trời Lại Sáng</title>
+<style>
+:root{--green:#285b2b;--leaf:#76a82a;--yellow:#f5c342;--cream:#fff9e8;--red:#d94b45;--line:#dfe5d7;--ink:#243425}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2,h3{color:var(--green)}
+.brand{font-size:1.55rem;font-weight:900;color:var(--green)}
+.button,button,input,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;color:inherit}
+.button{display:inline-block;text-decoration:none}
+button{cursor:pointer}
+.primary{background:var(--green);border-color:var(--green);color:white}
+.yellow{background:var(--yellow);color:var(--green)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.notice{border-left:5px solid var(--leaf);background:var(--cream);padding:10px}
+.errors{border-left:5px solid var(--red);background:#fff0ef;padding:10px}
+.muted{opacity:.75}
+.actions,.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tabs button.active{background:#eef5e6;color:var(--green);font-weight:700}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form-grid label{display:block}
+.form-grid input,.form-grid textarea{display:block;width:100%;margin-top:4px}
+.wide{grid-column:1/-1}
+.table-wrap{overflow:auto;max-height:58vh;border:1px solid var(--line);border-radius:9px}
+table{border-collapse:collapse;width:100%;min-width:720px;background:white}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:pre-wrap}
+th{position:sticky;top:0;background:#eef5e6;color:var(--green)}
+.badge{display:inline-block;background:#fff0ad;border-radius:20px;padding:2px 8px;font-size:.85rem}
+.hidden{display:none!important}
+@media(max-width:600px){main{padding:10px}.card{padding:12px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.brand{font-size:1.3rem}}
+</style>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<main>
+<header class="top">
+  <div><div class="brand">TRỜI LẠI SÁNG · QUẢN TRỊ VIÊN</div><p>Nhập nội dung thủ công hoặc từ Excel</p></div>
+  <a href="/" class="button">← Về website</a>
+</header>
+
+<section class="card" id="loginCard">
+  <h1>Đăng nhập quản trị viên</h1>
+  <form id="loginForm" class="actions">
+    <label for="adminPin">Mã quản trị</label>
+    <input id="adminPin" type="password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Đăng nhập</button>
+  </form>
+  <p id="loginError" class="errors hidden" role="alert">Mã quản trị không đúng.</p>
+  <p class="muted">Lưu ý: mã hiện tại chỉ khóa giao diện trên trình duyệt, không thay thế xác thực an toàn ở máy chủ.</p>
+</section>
+
+<div id="adminPanel" class="hidden">
+  <section class="card">
+    <div class="top"><div><h1>Khu vực quản trị</h1><p id="storage" class="notice" role="status">Đang tải dữ liệu…</p></div><button id="logout" type="button">Đăng xuất</button></div>
+    <details>
+      <summary><b>Hướng dẫn quản trị viên</b></summary>
+      <ol>
+        <li>Chọn <b>Tự nhập tay</b> để tạo từng nội dung hoặc <b>Nhập dữ liệu Excel</b> để tải nhiều nội dung cùng lúc.</li>
+        <li>Các trường bắt buộc gồm mã nội dung, chủ đề, tiêu đề, nội dung tiếng Việt và nguồn tham khảo.</li>
+        <li>Excel cần theo đúng thứ tự cột trong file mẫu. Hệ thống xem trước và báo lỗi trước khi nhập.</li>
+        <li>Nội dung mới luôn ở trạng thái <b>CHỜ DUYỆT</b>; trang này chỉ lưu nội dung, không tự xuất bản.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="tabs" role="tablist" aria-label="Cách nhập nội dung">
+      <button type="button" class="active" id="manualTab" role="tab" aria-selected="true">Tự nhập tay</button>
+      <button type="button" id="excelTab" role="tab" aria-selected="false">Nhập dữ liệu Excel</button>
+    </div>
+    <section id="manualPane" role="tabpanel">
+      <h2>Tự nhập tay</h2>
+      <form id="contentForm" class="form-grid">
+        <label>Mã nội dung *<input name="code" required></label>
+        <label>Chủ đề *<input name="topic" required></label>
+        <label class="wide">Tiêu đề *<input name="title" required></label>
+        <label>Nội dung tiếng Việt *<textarea name="vi" rows="5" required></textarea></label>
+        <label>Nội dung tiếng Anh<textarea name="en" rows="5"></textarea></label>
+        <label class="wide">Mô tả ngắn<textarea name="description" rows="3"></textarea></label>
+        <label>Link hình ảnh<input name="image" type="url"></label>
+        <label>Link video<input name="video" type="url"></label>
+        <label>Link website đích<input name="website" type="url"></label>
+        <label>Nguồn tham khảo *<input name="source" type="url" required></label>
+        <label>Màu chủ đạo<input name="color" value="#285B2B"></label>
+        <label>Ngày dự kiến xuất bản<input name="schedule" type="datetime-local"></label>
+        <div class="wide actions"><button class="primary" type="submit">Lưu nội dung</button></div>
+      </form>
+    </section>
+    <section id="excelPane" role="tabpanel" class="hidden">
+      <h2>Nhập dữ liệu Excel</h2>
+      <p class="notice">Tải file mẫu, điền dữ liệu theo từng dòng rồi chọn file để kiểm tra. Nội dung hợp lệ được nhập ở trạng thái <b>CHỜ DUYỆT</b>.</p>
+      <div class="actions"><button type="button" id="downloadTemplate" class="yellow">Tải mẫu Excel</button><input id="excelFile" type="file" accept=".xlsx,.xls"></div>
+      <div id="importPreview"></div>
+    </section>
+  </section>
+
+  <section class="card">
+    <div class="top"><div><h2>Nội dung đã nhập</h2><p id="count" class="muted"></p></div><input id="search" type="search" placeholder="Tìm mã hoặc tiêu đề" aria-label="Tìm nội dung"></div>
+    <div id="table" class="table-wrap"></div>
+  </section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
+const normalize=value=>String(value??'').trim().toLowerCase();
+const STORAGE_KEY='tls-cms';
+const currentRole='Admin';
+const headers=['Mã nội dung','Ngày tạo','Người nhập','Kênh xuất bản','Chủ đề','Tiêu đề','Nội dung tiếng Việt','Nội dung tiếng Anh','Mô tả ngắn','Link hình ảnh','Link video','Link website đích','Link nguồn tham khảo','Màu chủ đạo','Ngày dự kiến xuất bản','Trạng thái'];
+const fields=['code','date','creator','channel','topic','title','vi','en','description','image','video','website','source','color','schedule','status'];
+let content=[],importPreview=[],importErrors=[];
+
+function readLocalContent(){
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{"content":[]}');
+  if(!Array.isArray(saved.content))throw new Error('Dữ liệu lưu trên trình duyệt không đúng định dạng.');
+  return saved.content;
+}
+function saveLocal(){
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({...saved,content}));
+}
+function renderTable(){
+  const query=normalize($('search').value);
+  const filtered=content.filter(item=>normalize(`${item.code||''} ${item.title||''}`).includes(query));
+  $('count').textContent=`${filtered.length} / ${content.length} nội dung`;
+  $('table').innerHTML=`<table><thead><tr><th>Mã</th><th>Tiêu đề</th><th>Chủ đề</th><th>Trạng thái</th></tr></thead><tbody>${filtered.map(item=>`<tr><td>${esc(item.code)}</td><td>${esc(item.title)}</td><td>${esc(item.topic)}</td><td><span class="badge">${esc(item.status||'CHỜ DUYỆT')}</span></td></tr>`).join('')||'<tr><td colspan="4">Chưa có nội dung.</td></tr>'}</tbody></table>`;
+}
+function updateStorageMessage(message, isError=false){
+  $('storage').textContent=message;
+  $('storage').className=isError?'errors':'notice';
+}
+async function saveToApi(item){
+  try{
+    const response=await fetch('/api/content',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:item.id,code:item.code,data:item,status:item.status,createdBy:item.createdBy})});
+    if(!response.ok){
+      const result=await response.json().catch(()=>({}));
+      throw new Error(result.error||`API database trả về ${response.status}`);
+    }
+    return true;
+  }catch(error){
+    updateStorageMessage(`Đã lưu trên trình duyệt, chưa đồng bộ database: ${error.message}`,true);
+    return false;
+  }
+}
+function createItem(values){
+  return {id:`c-${crypto.randomUUID()}`,...values,status:'CHỜ DUYỆT',stage:'qtv',createdBy:currentRole,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+}
+async function addItem(values){
+  if(content.some(item=>normalize(item.code)===normalize(values.code)))throw new Error(`Mã nội dung "${values.code}" đã tồn tại.`);
+  const item=createItem(values);
+  content.unshift(item);
+  saveLocal();
+  const synced=await saveToApi(item);
+  renderTable();
+  if(synced)updateStorageMessage('Đã lưu nội dung vào database. Nội dung đang ở trạng thái CHỜ DUYỆT.');
+  return synced;
+}
+function normalizeApiRow(row){
+  const item=row.data&&typeof row.data==='object'?row.data:row;
+  return {...item,id:item.id||row.id,code:item.code||row.code,status:row.status||item.status||'CHỜ DUYỆT'};
+}
+async function loadContent(){
+  try{
+    content=readLocalContent();
+  }catch(error){
+    content=[];
+    updateStorageMessage(`Không đọc được dữ liệu trên trình duyệt: ${error.message}`,true);
+  }
+  try{
+    const response=await fetch('/api/content',{cache:'no-store'});
+    if(!response.ok)throw new Error(`API database trả về ${response.status}`);
+    const rows=await response.json();
+    if(!Array.isArray(rows))throw new Error('Dữ liệu database không đúng định dạng.');
+    const byCode=new Map(content.map(item=>[normalize(item.code),item]));
+    for(const row of rows){
+      const item=normalizeApiRow(row),key=normalize(item.code);
+      if(key)byCode.set(key,{...byCode.get(key),...item});
+    }
+    content=[...byCode.values()];
+    saveLocal();
+    updateStorageMessage('Đã tải dữ liệu từ database và trình duyệt này.');
+  }catch(error){
+    if(!$('storage').classList.contains('errors'))updateStorageMessage(`Đang dùng dữ liệu trên trình duyệt; database chưa kết nối: ${error.message}`,true);
+  }
+  renderTable();
+}
+function downloadTemplate(){
+  const workbook=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook,XLSX.utils.aoa_to_sheet([headers]),'Nội dung');
+  XLSX.writeFile(workbook,'mau-noi-dung-troi-lai-sang.xlsx');
+}
+function validateRow(row,index,seen){
+  const errors=[];
+  ['code','topic','title','vi','source'].forEach(key=>{if(!String(row[key]||'').trim())errors.push(`Thiếu ${key}`)});
+  ['image','video','website','source'].forEach(key=>{if(row[key]&&!/^https?:\/\//i.test(row[key]))errors.push(`${key} không phải URL hợp lệ`)});
+  const code=normalize(row.code);
+  if(code&&seen.has(code))errors.push('Trùng mã trong file');
+  if(code&&content.some(item=>normalize(item.code)===code))errors.push('Mã nội dung đã tồn tại');
+  if(code)seen.add(code);
+  return errors.map(error=>`Dòng ${index+2}: ${error}`);
+}
+function previewRows(rows){
+  const seen=new Set();
+  importErrors=[];
+  importPreview=rows.map((row,index)=>{
+    const item={};
+    fields.forEach((key,column)=>item[key]=String(row[column]??'').trim());
+    item.createdBy=item.creator||currentRole;
+    item.status='CHỜ DUYỆT';
+    importErrors.push(...validateRow(item,index,seen));
+    return item;
+  });
+  const errors=importErrors.length?`<div class="errors">${importErrors.map(esc).join('<br>')}</div>`:'<p class="notice">Không phát hiện lỗi. Nội dung sẽ ở trạng thái CHỜ DUYỆT.</p>';
+  $('importPreview').innerHTML=`<h3>Xem trước ${importPreview.length} dòng</h3>${errors}<div class="actions"><button type="button" id="confirmImport" class="primary" ${importErrors.length?'disabled':''}>Nhập ${importPreview.length} dòng</button><button type="button" id="cancelImport">Hủy</button></div><div class="table-wrap"><table><thead><tr><th>Mã</th><th>Tiêu đề</th><th>Chủ đề</th><th>Trạng thái</th></tr></thead><tbody>${importPreview.map(item=>`<tr><td>${esc(item.code)}</td><td>${esc(item.title)}</td><td>${esc(item.topic)}</td><td><span class="badge">CHỜ DUYỆT</span></td></tr>`).join('')}</tbody></table></div>`;
+}
+function setTab(tab){
+  const manual=tab==='manual';
+  $('manualPane').classList.toggle('hidden',!manual);
+  $('excelPane').classList.toggle('hidden',manual);
+  $('manualTab').classList.toggle('active',manual);
+  $('excelTab').classList.toggle('active',!manual);
+  $('manualTab').setAttribute('aria-selected',String(manual));
+  $('excelTab').setAttribute('aria-selected',String(!manual));
+}
+$('loginForm').onsubmit=async event=>{
+  event.preventDefault();
+  const button=event.currentTarget.querySelector('button[type="submit"]');
+  button.disabled=true;
+  try{
+    const response=await fetch('/api/admin-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('adminPin').value})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||`Đăng nhập thất bại (${response.status}).`);
+    $('loginError').classList.add('hidden');
+    $('loginCard').classList.add('hidden');
+    $('adminPanel').classList.remove('hidden');
+    await loadContent();
+  }catch(error){
+    $('loginError').textContent=error.message;
+    $('loginError').classList.remove('hidden');
+  }finally{button.disabled=false}
+};
+$('logout').onclick=async()=>{
+  const button=$('logout');
+  button.disabled=true;
+  try{
+    const response=await fetch('/api/admin-session',{method:'DELETE'});
+    if(!response.ok)throw new Error(`Đăng xuất thất bại (${response.status}).`);
+    $('adminPanel').classList.add('hidden');
+    $('loginCard').classList.remove('hidden');
+    $('adminPin').value='';
+  }catch(error){updateStorageMessage(error.message,true)}
+  finally{button.disabled=false}
+};
+$('manualTab').onclick=()=>setTab('manual');
+$('excelTab').onclick=()=>setTab('excel');
+$('search').oninput=renderTable;
+$('downloadTemplate').onclick=downloadTemplate;
+$('contentForm').onsubmit=async event=>{
+  event.preventDefault();
+  const values=Object.fromEntries(new FormData(event.currentTarget));
+  try{
+    await addItem(values);
+    event.currentTarget.reset();
+    event.currentTarget.elements.color.value='#285B2B';
+  }catch(error){updateStorageMessage(error.message,true)}
+};
+$('excelFile').onchange=event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=loadEvent=>{
+    try{
+      const workbook=XLSX.read(loadEvent.target.result,{type:'array'});
+      const sheet=workbook.Sheets[workbook.SheetNames[0]];
+      if(!sheet)throw new Error('File Excel không có trang tính.');
+      const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:false});
+      const first=rows[0]||[];
+      const hasHeader=headers.every((header,index)=>normalize(first[index])===normalize(header));
+      previewRows((hasHeader?rows.slice(1):rows).filter(row=>row.some(value=>String(value).trim())));
+    }catch(error){$('importPreview').innerHTML=`<p class="errors">Không đọc được file Excel: ${esc(error.message)}</p>`}
+  };
+  reader.onerror=()=>{$('importPreview').innerHTML='<p class="errors">Không đọc được file đã chọn.</p>'};
+  reader.readAsArrayBuffer(file);
+};
+$('importPreview').onclick=async event=>{
+  if(event.target.id==='cancelImport'){$('importPreview').innerHTML='';$('excelFile').value='';return}
+  if(event.target.id!=='confirmImport'||importErrors.length)return;
+  const button=event.target;
+  button.disabled=true;
+  let saved=0,synced=0;
+  for(const row of importPreview){
+    const item=createItem(row);
+    content.unshift(item);
+    saved++;
+    if(await saveToApi(item))synced++;
+  }
+  saveLocal();
+  renderTable();
+  $('importPreview').innerHTML=`<p class="${synced===saved?'notice':'errors'}">Đã nhập ${saved} nội dung; ${synced} nội dung đã đồng bộ database. Tất cả đang ở trạng thái CHỜ DUYỆT.</p>`;
+  if(synced===saved)updateStorageMessage('Đã lưu các nội dung Excel vào database.');
+};
+</script>
+</body>
+</html>

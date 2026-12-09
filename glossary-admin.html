@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản trị thuật ngữ – Trời Lại Sáng</title>
+<style>
+:root{--green:#3a5224;--cream:#faf3d7;--leaf:#aed136;--bg:#fffdf3;--line:#e6dfc0;--red:#b3412b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#33402a;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:var(--cream);border-bottom:3px solid var(--leaf);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{margin:0;color:var(--green);font-size:20px}
+a{color:var(--green)}
+main{max-width:1100px;margin:auto;padding:20px}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+h2{margin:0 0 12px;color:var(--green);font-size:18px}
+label{display:block;font-size:13px;font-weight:700;color:var(--green)}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}
+button{border:0;border-radius:8px;padding:10px 14px;background:var(--green);color:white;cursor:pointer}
+button.secondary{background:var(--cream);border:1px solid var(--line);color:var(--green)}
+button.danger{background:#fff0ed;border:1px solid #e8b3a9;color:var(--red)}
+button:disabled{opacity:.55;cursor:wait}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wide{grid-column:1/-1}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.notice{padding:10px 12px;border-left:4px solid var(--leaf);background:var(--cream);white-space:pre-wrap}
+.error{border-color:var(--red);background:#fff0ed}
+.muted{color:#69735d;font-size:14px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toolbar input{max-width:320px}
+.table-wrap{overflow:auto;max-height:60vh}
+table{width:100%;min-width:760px;border-collapse:collapse;font-size:14px}
+th,td{padding:9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--cream);color:var(--green)}
+td.actions-cell{white-space:nowrap}
+td button{padding:6px 9px;margin:1px}
+.status{font-weight:700}
+.hidden{display:none!important}
+@media(max-width:650px){header{padding:12px;align-items:flex-start}main{padding:10px}section{padding:13px}.row,.form{grid-template-columns:1fr}.wide{grid-column:auto}.toolbar input{max-width:none}}
+</style>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>QUẢN TRỊ THUẬT NGỮ</h1>
+  <a href="/">← Về trang thuật ngữ</a>
+</header>
+<main>
+  <section id="loginPanel">
+    <h2>Đăng nhập quản trị</h2>
+    <form id="loginForm" class="row">
+      <label>Mật khẩu quản trị<input id="password" type="password" autocomplete="current-password" required></label>
+      <div class="actions"><button type="submit">Đăng nhập</button></div>
+    </form>
+    <p id="loginMessage" class="notice hidden" role="status"></p>
+    <p class="muted">Dữ liệu được lưu trên Google Sheets. Nếu chưa kết nối, hãy cấu hình Apps Script và biến môi trường Vercel.</p>
+  </section>
+
+  <div id="adminPanel" class="hidden">
+    <section>
+      <div class="toolbar">
+        <div><h2>Danh sách thuật ngữ</h2><p id="syncStatus" class="notice" role="status">Đang tải…</p></div>
+        <div class="actions"><button id="exportExcel" type="button" class="secondary">Tải Excel</button><button id="logout" type="button" class="secondary">Đăng xuất</button></div>
+      </div>
+      <div class="row">
+        <label>Nhập từ Excel (.xlsx, .xls, .csv)<input id="importFile" type="file" accept=".xlsx,.xls,.csv"></label>
+        <label class="actions"><input id="replaceImport" type="checkbox" style="width:auto;margin:0"> Thay toàn bộ danh sách bằng file</label>
+      </div>
+      <p class="muted">Mặc định, file được gộp vào danh sách hiện có; thuật ngữ trùng sẽ được cập nhật. Có thể nhập cả workbook hai tab “Thuật ngữ” và “Ví dụ thực tế VN”.</p>
+      <div class="toolbar"><input id="search" type="search" placeholder="Tìm thuật ngữ" aria-label="Tìm thuật ngữ"><span id="count" class="muted"></span></div>
+      <div class="table-wrap"><table><thead><tr><th>Thuật ngữ</th><th>Tiếng Anh</th><th>Chủ đề</th><th>Hiển thị</th><th>Thao tác</th></tr></thead><tbody id="terms"></tbody></table></div>
+    </section>
+    <section>
+      <h2 id="formTitle">Thêm thuật ngữ</h2>
+      <form id="termForm" class="form">
+        <label>Thuật ngữ (Việt) *<input name="vi" required></label>
+        <label>Tiếng Anh *<input name="en" required></label>
+        <label>Chủ đề *<input name="topic" required></label>
+        <label>Hiển thị<select name="show"><option>Hiện</option><option>Ẩn</option></select></label>
+        <label class="wide">Định nghĩa *<textarea name="def" rows="3" required></textarea></label>
+        <label class="wide">Ví dụ thực tế tại Việt Nam<textarea name="example" rows="4"></textarea></label>
+        <div class="actions wide"><button id="saveTerm" type="submit">Lưu lên Google Sheets</button><button id="cancelEdit" type="button" class="secondary hidden">Hủy sửa</button></div>
+      </form>
+    </section>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').trim().toLowerCase();
+let rows=[],editingIndex=-1;
+
+function setMessage(element,message,isError=false){
+  element.textContent=message;
+  element.classList.toggle('error',isError);
+  element.classList.remove('hidden');
+}
+async function request(url,options){
+  const response=await fetch(url,options);
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||`Yêu cầu thất bại (${response.status}).`);
+  return result;
+}
+function render(){
+  const query=normalize($('search').value);
+  const visible=rows.map((row,index)=>({row,index})).filter(({row})=>normalize(`${row.vi} ${row.en} ${row.topic}`).includes(query));
+  $('count').textContent=`${visible.length} / ${rows.length} thuật ngữ`;
+  $('terms').innerHTML=visible.map(({row,index})=>`<tr><td>${esc(row.vi)}</td><td>${esc(row.en)}</td><td>${esc(row.topic)}</td><td>${esc(row.show||'Hiện')}</td><td class="actions-cell"><button type="button" class="secondary" data-edit="${index}">Sửa</button><button type="button" class="danger" data-delete="${index}">Xóa</button></td></tr>`).join('')||'<tr><td colspan="5">Chưa có thuật ngữ.</td></tr>';
+}
+function showAdmin(){
+  $('loginPanel').classList.add('hidden');
+  $('adminPanel').classList.remove('hidden');
+}
+async function loadRows(){
+  const result=await request('/api/glossary?admin=1',{cache:'no-store'});
+  if(!Array.isArray(result.rows))throw new Error('Dữ liệu từ Google Sheets không đúng định dạng.');
+  rows=result.rows;
+  render();
+  setMessage($('syncStatus'),`Đã kết nối Google Sheets · ${rows.length} thuật ngữ.`);
+  showAdmin();
+}
+async function saveRows(nextRows){
+  $('saveTerm').disabled=true;
+  try{
+    const result=await request('/api/glossary',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rows:nextRows})});
+    rows=nextRows;
+    render();
+    setMessage($('syncStatus'),`Đã lưu ${result.count} thuật ngữ lên Google Sheets.`);
+    return true;
+  }catch(error){
+    setMessage($('syncStatus'),error.message,true);
+    return false;
+  }finally{$('saveTerm').disabled=false}
+}
+function resetForm(){
+  editingIndex=-1;
+  $('termForm').reset();
+  $('formTitle').textContent='Thêm thuật ngữ';
+  $('saveTerm').textContent='Lưu lên Google Sheets';
+  $('cancelEdit').classList.add('hidden');
+}
+function editTerm(index){
+  const row=rows[index];
+  if(!row)return;
+  editingIndex=index;
+  for(const field of ['vi','en','topic','show','def','example'])$('termForm').elements[field].value=row[field]||'';
+  $('formTitle').textContent='Sửa thuật ngữ';
+  $('saveTerm').textContent='Cập nhật Google Sheets';
+  $('cancelEdit').classList.remove('hidden');
+  $('termForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function headerIndex(headers,expected){
+  return headers.findIndex(value=>normalize(value)===normalize(expected));
+}
+function readSheet(workbook,sheetName){
+  const data=XLSX.utils.sheet_to_json(workbook.Sheets[sheetName],{header:1,defval:''});
+  const headerRow=data.findIndex(row=>row.some(value=>normalize(value)==='thuat ngu'));
+  if(headerRow<0)return null;
+  return {headers:data[headerRow].map(String),data:data.slice(headerRow+1)};
+}
+function importWorkbook(workbook){
+  const sheets=workbook.SheetNames.map(name=>({name,...(readSheet(workbook,name)||{})})).filter(sheet=>sheet.headers);
+  const termSheet=sheets.find(sheet=>headerIndex(sheet.headers,'Định nghĩa')>=0&&headerIndex(sheet.headers,'Tiếng Anh')>=0);
+  if(!termSheet)throw new Error('Không tìm thấy bảng thuật ngữ có cột Thuật ngữ, Tiếng Anh và Định nghĩa.');
+  const examples=new Map();
+  for(const sheet of sheets){
+    const exampleColumn=sheet.headers.findIndex(value=>normalize(value).includes('vi du'));
+    if(exampleColumn<0)continue;
+    const viColumn=headerIndex(sheet.headers,'Thuật ngữ'),enColumn=headerIndex(sheet.headers,'Tiếng Anh');
+    for(const values of sheet.data){
+      const example=String(values[exampleColumn]||'').trim();
+      if(!example)continue;
+      if(enColumn>=0&&values[enColumn])examples.set(`en:${normalize(values[enColumn])}`,example);
+      if(viColumn>=0&&values[viColumn])examples.set(`vi:${normalize(values[viColumn])}`,example);
+    }
+  }
+  const columns={
+    vi:headerIndex(termSheet.headers,'Thuật ngữ'),
+    en:headerIndex(termSheet.headers,'Tiếng Anh'),
+    topic:headerIndex(termSheet.headers,'Chủ đề'),
+    def:headerIndex(termSheet.headers,'Định nghĩa'),
+    show:headerIndex(termSheet.headers,'Hiển thị'),
+    example:termSheet.headers.findIndex(value=>normalize(value).includes('vi du'))
+  };
+  const imported=termSheet.data.filter(values=>String(values[columns.vi]||'').trim()).map(values=>{
+    const item={};
+    for(const [key,index] of Object.entries(columns))item[key]=index>=0?String(values[index]||'').trim():'';
+    item.example=item.example||examples.get(`en:${normalize(item.en)}`)||examples.get(`vi:${normalize(item.vi)}`)||'';
+    item.show=item.show||'Hiện';
+    return item;
+  });
+  if(!imported.length)throw new Error('File không có thuật ngữ để nhập.');
+  return imported;
+}
+$('loginForm').onsubmit=async event=>{
+  event.preventDefault();
+  const button=event.currentTarget.querySelector('button');
+  button.disabled=true;
+  try{
+    await request('/api/admin-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('password').value})});
+    $('loginMessage').classList.add('hidden');
+    await loadRows();
+  }catch(error){setMessage($('loginMessage'),error.message,true)}
+  finally{button.disabled=false}
+};
+$('termForm').onsubmit=async event=>{
+  event.preventDefault();
+  const item=Object.fromEntries(new FormData(event.currentTarget));
+  const duplicate=rows.findIndex((row,index)=>index!==editingIndex&&(normalize(row.vi)===normalize(item.vi)||normalize(row.en)===normalize(item.en)));
+  if(duplicate>=0){setMessage($('syncStatus'),'Thuật ngữ tiếng Việt hoặc tiếng Anh đã tồn tại.',true);return}
+  const nextRows=[...rows];
+  if(editingIndex>=0)nextRows[editingIndex]=item;
+  else nextRows.unshift(item);
+  if(await saveRows(nextRows))resetForm();
+};
+$('terms').onclick=async event=>{
+  const edit=event.target.closest('[data-edit]');
+  const remove=event.target.closest('[data-delete]');
+  if(edit){editTerm(Number(edit.dataset.edit));return}
+  if(!remove)return;
+  const index=Number(remove.dataset.delete);
+  if(!rows[index]||!confirm(`Xóa thuật ngữ “${rows[index].vi}”?`))return;
+  const nextRows=rows.filter((_,rowIndex)=>rowIndex!==index);
+  if(await saveRows(nextRows))resetForm();
+};
+$('cancelEdit').onclick=resetForm;
+$('search').oninput=render;
+$('importFile').onchange=async event=>{
+  const file=event.target.files?.[0];
+  if(!file)return;
+  try{
+    const workbook=XLSX.read(await file.arrayBuffer(),{type:'array'});
+    const imported=importWorkbook(workbook);
+    const nextRows=$('replaceImport').checked?[]:[...rows];
+    for(const item of imported){
+      const index=nextRows.findIndex(row=>normalize(row.en)===normalize(item.en)||normalize(row.vi)===normalize(item.vi));
+      if(index<0)nextRows.push(item);
+      else nextRows[index]={...nextRows[index],...item,example:item.example||nextRows[index].example||''};
+    }
+    if(confirm(`Nhập ${imported.length} thuật ngữ? Danh sách sau nhập có ${nextRows.length} thuật ngữ.`)){
+      await saveRows(nextRows);
+      resetForm();
+    }
+  }catch(error){setMessage($('syncStatus'),`Không nhập được Excel: ${error.message}`,true)}
+  finally{event.target.value=''}
+};
+$('exportExcel').onclick=()=>{
+  const workbook=XLSX.utils.book_new();
+  const terms=[['Thuật ngữ','Tiếng Anh','Chủ đề','Định nghĩa','Hiển thị'],...rows.map(row=>[row.vi,row.en,row.topic,row.def,row.show||'Hiện'])];
+  const examples=[['Thuật ngữ','Tiếng Anh','Chủ đề','Định nghĩa','Ví dụ thực tế (Bối cảnh Việt Nam)'],...rows.map(row=>[row.vi,row.en,row.topic,row.def,row.example||''])];
+  XLSX.utils.book_append_sheet(workbook,XLSX.utils.aoa_to_sheet(terms),'Thuật ngữ');
+  XLSX.utils.book_append_sheet(workbook,XLSX.utils.aoa_to_sheet(examples),'Ví dụ thực tế VN');
+  XLSX.writeFile(workbook,'tu-dien-troi-lai-sang.xlsx');
+};
+$('logout').onclick=async()=>{
+  try{
+    await request('/api/admin-session',{method:'DELETE'});
+    rows=[];
+    $('adminPanel').classList.add('hidden');
+    $('loginPanel').classList.remove('hidden');
+    $('password').value='';
+    setMessage($('loginMessage'),'Đã đăng xuất.');
+  }catch(error){setMessage($('syncStatus'),error.message,true)}
+};
+request('/api/glossary?admin=1',{cache:'no-store'}).then(result=>{
+  if(Array.isArray(result.rows)){rows=result.rows;render();setMessage($('syncStatus'),`Đã kết nối Google Sheets · ${rows.length} thuật ngữ.`);showAdmin()}
+}).catch(error=>{
+  if(error.message.includes('Google Sheets'))setMessage($('loginMessage'),error.message,true);
+});
+</script>
+</body>
+</html>

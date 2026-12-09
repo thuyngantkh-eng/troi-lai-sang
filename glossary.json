@@ -1,0 +1,364 @@
+{
+ "rows": [
+  {
+   "vi": "Tiếp cận đa chiều",
+   "en": "Multidimensional approach",
+   "topic": "Tiếp cận và tính dễ bị tổn thương",
+   "def": "Con người luôn gắn với gia đình, cộng đồng, nơi chốn và môi trường.",
+   "show": "Hiện",
+   "example": "Sau bão Yagi (2024), người hỗ trợ không chỉ hỏi “bác có khỏe không” mà còn hỏi gia đình hiện ở đâu, hàng xóm còn ai, ruộng vườn và chuồng trại ra sao, vì nỗi lo của người dân gắn với cả những điều đó."
+  },
+  {
+   "vi": "Tính dễ bị tổn thương xã hội",
+   "en": "Social vulnerability",
+   "topic": "Tiếp cận và tính dễ bị tổn thương",
+   "def": "Mức độ phơi bày trước thiên tai và năng lực ứng phó theo hoàn cảnh như nghèo đói, bất bình đẳng, bị gạt ra bên lề.",
+   "show": "Hiện",
+   "example": "Cùng một đợt lũ miền Trung, hộ nghèo ở nhà tạm, người già neo đơn hay người khuyết tật khó sơ tán và khó dựng lại cuộc sống hơn hộ có nhà kiên cố, có xe máy và người thân hỗ trợ."
+  },
+  {
+   "vi": "Tính dễ bị tổn thương vật lý",
+   "en": "Physical vulnerability",
+   "topic": "Tiếp cận và tính dễ bị tổn thương",
+   "def": "Mức độ hệ sinh thái hoặc hạ tầng dễ tổn hại, tùy mức tiếp xúc, độ nhạy và năng lực thích ứng.",
+   "show": "Hiện",
+   "example": "Đoạn đê biển xuống cấp hoặc dãy nhà cấp 4 mái tôn ven biển dễ hư hỏng khi bão đổ bộ hơn công trình được xây đúng tiêu chuẩn chống bão."
+  },
+  {
+   "vi": "Tính giao thoa",
+   "en": "Intersectionality",
+   "topic": "Tiếp cận và tính dễ bị tổn thương",
+   "def": "Cách phức tạp, cộng dồn mà các hình thức phân biệt đối xử kết hợp, chồng chéo.",
+   "show": "Hiện",
+   "example": "Một phụ nữ dân tộc thiểu số nghèo ở vùng núi phía Bắc, nói tiếng Việt hạn chế, ít dùng điện thoại thông minh và đang nuôi con nhỏ, nên các bất lợi về giới, dân tộc, nghèo và thông tin cộng dồn khi lũ về."
+  },
+  {
+   "vi": "Hiểm họa",
+   "en": "Hazard",
+   "topic": "Thiên tai, sang chấn, mất mát",
+   "def": "Hiện tượng cực đoan; chỉ thành thảm họa khi va vào hệ thống xã hội dễ tổn thương.",
+   "show": "Hiện",
+   "example": "Mưa lớn kéo dài trên sườn núi dốc là hiểm họa. Nó thành thảm họa khi bản làng nằm ngay dưới chân dốc, như vụ lũ quét vùi lấp Làng Nủ (Lào Cai) trong bão Yagi 2024."
+  },
+  {
+   "vi": "Thiên tai / Thảm họa",
+   "en": "Disaster",
+   "topic": "Thiên tai, sang chấn, mất mát",
+   "def": "Sự gián đoạn nghiêm trọng chức năng cộng đồng, gây tổn thất lan rộng về người, vật chất, kinh tế, môi trường, vượt khả năng tự ứng phó.",
+   "show": "Hiện",
+   "example": "Bão và lũ quét ở các tỉnh miền núi phía Bắc làm sập nhà, chia cắt giao thông, mất điện, khiến người dân mất cả nơi ở lẫn nguồn thu nhập trong nhiều tuần."
+  },
+  {
+   "vi": "Sang chấn tâm lý",
+   "en": "Trauma",
+   "topic": "Thiên tai, sang chấn, mất mát",
+   "def": "Vừa là trải nghiệm (sự kiện đe dọa hoặc căng thẳng phức tạp kéo dài) vừa là phản ứng, gắn với tổn thương có sẵn.",
+   "show": "Hiện",
+   "example": "Một người thoát chết trong gang tấc khi sạt lở đất xảy ra, nhiều tháng sau vẫn giật mình hoảng loạn mỗi khi nghe tiếng mưa lớn hoặc tiếng động mạnh."
+  },
+  {
+   "vi": "Mất mát hữu hình và vô hình",
+   "en": "Tangible and intangible losses",
+   "topic": "Thiên tai, sang chấn, mất mát",
+   "def": "Hữu hình: nhà cửa, sinh kế, hạ tầng, cảnh quan. Vô hình: tính mạng, sức khỏe, văn hóa, bản sắc, nơi chốn, láng giềng, tự quyết, ảnh hưởng, cơ hội, an toàn, thuộc về, tự trọng.",
+   "show": "Hiện",
+   "example": "Sau lũ, một hộ ven sông mất thuyền, lưới và đồ đạc (hữu hình), nhưng cũng mất bàn thờ, ảnh gia tiên trôi theo nước và nếp sinh hoạt quen thuộc của xóm chài (vô hình). Có người nói “nhà vẫn còn mà sao tôi thấy trống rỗng”."
+  },
+  {
+   "vi": "Nỗi đau mất nơi chốn",
+   "en": "Solastalgia",
+   "topic": "Thiên tai, sang chấn, mất mát",
+   "def": "Đau khổ và tác động tinh thần do môi trường sống quen thuộc bị biến đổi.",
+   "show": "Hiện",
+   "example": "Nông dân Đồng bằng sông Cửu Long lo âu, mất phương hướng khi đất bị xâm nhập mặn kéo dài, vườn cây khô héo, không còn trồng trọt như bao đời trước dù vẫn đang sống ngay trên mảnh đất của mình."
+  },
+  {
+   "vi": "Đau buồn sinh thái",
+   "en": "Ecological grief",
+   "topic": "Thiên tai, sang chấn, mất mát",
+   "def": "Nỗi buồn trước tổn thất sinh thái đã trải qua hoặc dự báo: loài, hệ sinh thái, cảnh quan có ý nghĩa.",
+   "show": "Hiện",
+   "example": "Người dân ven biển Tây Cà Mau tiếc nuối khi rừng phòng hộ bị sạt lở, rừng đước, mắm chết dần, chim cò không còn về; hoặc ngư dân miền Trung buồn thương bãi biển từng đầy cá trước sự cố môi trường biển năm 2016."
+  },
+  {
+   "vi": "Khủng hoảng cấp tính / mất cân bằng",
+   "en": "Active crisis / disequilibrium",
+   "topic": "Phản ứng tâm lý",
+   "def": "Điểm ngoặt khi sự kiện nguy hiểm phá vỡ trạng thái ổn định, cách ứng phó cũ không còn đủ.",
+   "show": "Hiện",
+   "example": "Gia đình quen “cứ ở nhà chờ nước rút” nhưng lần này nước lên quá nhanh nên phải sơ tán ban đêm; có người cuống cuồng gọi điện khắp nơi, có người ngồi lặng, cách xoay xở cũ không còn đủ."
+  },
+  {
+   "vi": "Quá tải nhận thức",
+   "en": "Bushfire brain",
+   "topic": "Phản ứng tâm lý",
+   "def": "Khó suy nghĩ, lên kế hoạch, ra quyết định, có thể kéo dài nhiều tháng.",
+   "show": "Hiện",
+   "example": "Vài tuần sau lũ, một chị chủ quán không thể quyết định nên dọn nhà, xin giấy tờ hay vay vốn trước; chị nhắn hỏi cùng một việc nhiều lần và quên cả việc đã ăn chưa. Đây là phản ứng thường gặp, không phải “yếu đuối”."
+  },
+  {
+   "vi": "Đau buồn và mất mát",
+   "en": "Grief and loss",
+   "topic": "Phản ứng tâm lý",
+   "def": "Phản ứng trước tổn thất hữu hình và vô hình.",
+   "show": "Hiện",
+   "example": "Một cụ già sau trận ngập lịch sử bật khóc, không chỉ vì hỏng đồ đạc mà còn vì nhớ lại những năm tháng ly tán, cơ cực thời trẻ."
+  },
+  {
+   "vi": "Tái đau buồn",
+   "en": "Re-grief",
+   "topic": "Phản ứng tâm lý",
+   "def": "Đau buồn lại mất mát, sang chấn cũ chưa giải quyết khi mất mát mới kích hoạt.",
+   "show": "Hiện",
+   "example": "Mất nhà sau bão khiến một người chợt sống lại nỗi đau mất người thân nhiều năm trước mà tưởng đã nguôi."
+  },
+  {
+   "vi": "Đau buồn kéo dài",
+   "en": "Prolonged grief",
+   "topic": "Phản ứng tâm lý",
+   "def": "Đau buồn kéo dài và phức tạp, thường được xếp vào nhóm rối loạn đau buồn kéo dài.",
+   "show": "Hiện",
+   "example": "Người mẹ mất con trong trận lũ quét, hơn một năm sau vẫn không thể dọn đồ của con và không trở lại sinh hoạt bình thường; trường hợp này cần chuyên gia đánh giá, không nên tự gắn nhãn."
+  },
+  {
+   "vi": "Giận dữ",
+   "en": "Anger",
+   "topic": "Phản ứng tâm lý",
+   "def": "Cảm xúc quan trọng của người sống sót, thường hướng tới lực lượng ứng phó, chính quyền; là chỉ báo đáng kể cho PTSD về sau.",
+   "show": "Hiện",
+   "example": "Người dân bức xúc, trách móc vì hàng cứu trợ đến chậm hoặc chia chưa đều (“mấy ngày rồi chẳng ai tới”). Người hỗ trợ lắng nghe, không bào chữa thay cho ai, không tranh luận đúng sai."
+  },
+  {
+   "vi": "Rối loạn căng thẳng sau sang chấn",
+   "en": "PTSD",
+   "topic": "Phản ứng tâm lý",
+   "def": "Rối loạn có thể xuất hiện sau phơi nhiễm sự kiện sang chấn.",
+   "show": "Hiện",
+   "example": "Hồi tưởng ám ảnh, ác mộng và né tránh nơi xảy ra sự cố kéo dài nhiều tháng sau bão lớn, ảnh hưởng đến ăn ngủ và sinh hoạt; cần bác sĩ hoặc nhà trị liệu đánh giá."
+  },
+  {
+   "vi": "Chiến lược ứng phó",
+   "en": "Coping strategies",
+   "topic": "Ứng phó và phục hồi",
+   "def": "Hành động ngắn hạn hình thành dưới áp lực để sinh tồn; không bền vững.",
+   "show": "Hiện",
+   "example": "Vay nóng lãi cao để mua gạo sau bão, bán trâu bò, cho con nghỉ học đi làm sớm: qua được cơn nguy cấp trước mắt nhưng làm gia đình nghèo thêm về sau."
+  },
+  {
+   "vi": "Thích ứng / Thích ứng biến đổi",
+   "en": "Adaptation / Transformative adaptation",
+   "topic": "Ứng phó và phục hồi",
+   "def": "Thích ứng: bền vững, hướng chuyển hóa, nhạy cảm giới. Thích ứng biến đổi: giải quyết nguyên nhân gốc rễ của tính dễ bị tổn thương.",
+   "show": "Hiện",
+   "example": "Chuyển từ lúa ba vụ sang mô hình lúa – tôm hoặc giống chịu mặn, tham gia tổ hợp tác là thích ứng. Thích ứng biến đổi là phụ nữ và hộ nghèo cũng được tham gia quy hoạch và tiếp cận vốn, đất, thông tin."
+  },
+  {
+   "vi": "Năng lực thích ứng",
+   "en": "Adaptive capacity",
+   "topic": "Ứng phó và phục hồi",
+   "def": "Tiềm năng của hệ thống xã hội điều chỉnh để giảm thiệt hại hoặc tận dụng cơ hội.",
+   "show": "Hiện",
+   "example": "Một xã có sẵn bản đồ điểm ngập, tổ cứu hộ thôn, dự trữ lương thực và quen phương châm “4 tại chỗ” sẽ điều chỉnh nhanh hơn khi bão tới; xã thiếu tiền và thông tin thì khó làm được dù biết rủi ro."
+  },
+  {
+   "vi": "Khả năng phục hồi",
+   "en": "Resilience",
+   "topic": "Ứng phó và phục hồi",
+   "def": "Năng lực của người và cộng đồng thích ứng, chuyển hóa sau sự kiện gây biến đổi xã hội, chính trị, môi trường.",
+   "show": "Hiện",
+   "example": "Sau đợt lũ, nhóm phụ nữ trong thôn lập bếp ăn chung cho hộ neo đơn, rồi duy trì thành nhóm tương trợ lâu dài cho cộng đồng."
+  },
+  {
+   "vi": "Tái tạo / Bình thường mới",
+   "en": "Renewal / New normal",
+   "topic": "Ứng phó và phục hồi",
+   "def": "Kiến tạo trạng thái bình thường mới thay vì trở lại nguyên trạng.",
+   "show": "Hiện",
+   "example": "Nhiều hộ ở miền Trung không dựng lại nhà thấp như cũ mà làm nhà có gác lửng, đổi nghề hoặc chuyển đến khu tái định cư; cuộc sống không trở lại “như trước lũ” nhưng vẫn đi tiếp."
+  },
+  {
+   "vi": "Tăng trưởng sau sang chấn",
+   "en": "Post-traumatic growth (PTG)",
+   "topic": "Ứng phó và phục hồi",
+   "def": "Thay đổi tích cực cá nhân trải nghiệm từ quá trình vật lộn với biến cố sang chấn.",
+   "show": "Hiện",
+   "example": "Một người sống sót sau lũ quét về sau tham gia đội cứu hộ của thôn, nói rằng trải nghiệm ấy khiến họ trân trọng gia đình hơn và muốn giúp người khác."
+  },
+  {
+   "vi": "Vốn xã hội",
+   "en": "Social capital",
+   "topic": "Ứng phó và phục hồi",
+   "def": "Quá trình xây dựng quan hệ tin cậy, thấu hiểu, hành động chung gắn kết cá nhân, cộng đồng, thiết chế.",
+   "show": "Hiện",
+   "example": "Tình làng nghĩa xóm: bà con cùng kê cao đồ đạc, nấu cơm chung, cho nhau ở nhờ và chia sẻ cảnh báo lũ qua nhóm Zalo của thôn/xóm."
+  },
+  {
+   "vi": "Sơ cứu tâm lý",
+   "en": "Psychological First Aid (PFA)",
+   "topic": "Hỗ trợ tâm lý xã hội",
+   "def": "Hỗ trợ thiết thực ban đầu theo 6 nguyên tắc: an toàn, bình tĩnh, kết nối, hiệu quả tự thân, hy vọng, trợ giúp.",
+   "show": "Hiện",
+   "example": "Tình nguyện viên trực tuyến lắng nghe người vừa sơ tán, giúp họ bình tĩnh, hỏi nhu cầu nước sạch, thuốc men và kết nối với đầu mối hỗ trợ ở địa phương."
+  },
+  {
+   "vi": "Kể lại có hướng dẫn",
+   "en": "Debriefing",
+   "topic": "Hỗ trợ tâm lý xã hội",
+   "def": "Cho người ta kể lại trải nghiệm và phản ứng; bị phê bình vì có thể gây hại.",
+   "show": "Hiện",
+   "example": "Một đoàn thiện nguyện tập hợp người dân ở điểm sơ tán và đề nghị từng người kể chi tiết lúc nước lên “để xả stress”; việc ép kể lại như vậy có thể gây tổn thương thêm, nên hỏi nhu cầu hiện tại và để họ tự chọn có kể hay không."
+  },
+  {
+   "vi": "Can thiệp khủng hoảng",
+   "en": "Crisis intervention",
+   "topic": "Hỗ trợ tâm lý xã hội",
+   "def": "Phản ứng nhanh với tình huống đe dọa, tập trung hiện tại.",
+   "show": "Hiện",
+   "example": "Đêm nước lên, người hỗ trợ gọi cho một người đang hoảng loạn: hỏi trước về an toàn, cùng xác định vấn đề chính và một kế hoạch nhỏ cho vài giờ tới, rồi hẹn gọi lại; tập trung hiện tại, chưa đào sâu quá khứ."
+  },
+  {
+   "vi": "Xây dựng năng lực tâm lý xã hội",
+   "en": "Psychosocial capacity building",
+   "topic": "Hỗ trợ tâm lý xã hội",
+   "def": "Coi trọng ngang nhau yếu tố xã hội và tâm lý; gia đình, cộng đồng, điểm mạnh, văn hóa; tránh y khoa hóa.",
+   "show": "Hiện",
+   "example": "Hội Phụ nữ, Hội Chữ thập đỏ hoặc nhóm thiện nguyện địa phương tập huấn cho người trong thôn kỹ năng lắng nghe và sơ cứu tâm lý để cộng đồng tự nâng đỡ nhau, thay vì chỉ chuyển người dân lên bệnh viện."
+  },
+  {
+   "vi": "Tiếp cận sức khỏe tâm thần",
+   "en": "Mental health approach",
+   "topic": "Hỗ trợ tâm lý xã hội",
+   "def": "Nhánh tập trung vào hậu quả tâm lý và trị liệu.",
+   "show": "Hiện",
+   "example": "Người mất ngủ nhiều tuần, hoảng loạn hoặc có ý nghĩ tự hại sau bão được giới thiệu đến bác sĩ tâm thần hoặc chuyên viên tâm lý ở bệnh viện/trung tâm y tế để đánh giá và điều trị."
+  },
+  {
+   "vi": "Làm việc nhóm / hoạt động không dùng lời",
+   "en": "Group work / Nondeliberative practice",
+   "topic": "Hỗ trợ tâm lý xã hội",
+   "def": "Hình thức hỗ trợ thông qua làm việc nhóm và các hoạt động không dùng lời.",
+   "show": "Hiện",
+   "example": "Nhóm phụ nữ cùng làm thủ công, nấu ăn hoặc trồng rau; trẻ em vẽ tranh, chơi trò chơi ở lớp học tạm sau lũ. Không ai bị bắt phải kể về biến cố nhưng vẫn có kết nối và niềm vui."
+  },
+  {
+   "vi": "Mô hình Step by Step",
+   "en": "Step by Step (SBS)",
+   "topic": "Hỗ trợ tâm lý xã hội",
+   "def": "Mô hình bốn góc: An toàn & An sinh; Điều hòa cảm xúc; Nâng đỡ nhận thức; Từng bước hành động.",
+   "show": "Hiện",
+   "example": "Với người vừa mất giấy tờ và nhà cửa: (1) có chỗ ngủ, nước sạch chưa; (2) “lo lắng lúc này là bình thường”; (3) chọn một việc ưu tiên; (4) ngày mai xin xác nhận thiệt hại tại UBND xã."
+  },
+  {
+   "vi": "Lắng nghe tích cực / Làm chứng",
+   "en": "Active listening / Bearing witness",
+   "topic": "Lắng nghe và đồng hành",
+   "def": "Hiện diện, lắng nghe và xác thực câu chuyện mất mát để người sống sót tự kiến tạo ý nghĩa.",
+   "show": "Hiện",
+   "example": "Một cụ ông kể lại lần thứ ba trận lũ lịch sử Huế năm 1999; người hỗ trợ ngồi nghe trọn vẹn, không ngắt lời, nói “con nghe rồi, bác đã trải qua nhiều lắm”."
+  },
+  {
+   "vi": "Xác thực",
+   "en": "Validation",
+   "topic": "Lắng nghe và đồng hành",
+   "def": "Thừa nhận câu chuyện và phản ứng của người đó là đáng được lắng nghe.",
+   "show": "Hiện",
+   "example": "Nói “bác giận là dễ hiểu, bác đã chờ mấy ngày rồi” thay vì “bác đừng giận, nhà nước đang cố gắng hết sức”."
+  },
+  {
+   "vi": "Ở cùng / Điều hòa cảm xúc",
+   "en": "Being with / Emotion regulation",
+   "topic": "Lắng nghe và đồng hành",
+   "def": "Một góc của SBS: lấy khách hàng làm trung tâm, “không ổn cũng không sao”.",
+   "show": "Hiện",
+   "example": "Người dùng nhắn tin trong nước mắt; tình nguyện viên trả lời “em ở đây với chị, không cần phải ổn ngay đâu” thay vì vội đưa danh sách giải pháp."
+  },
+  {
+   "vi": "Nâng đỡ nhận thức",
+   "en": "Cognitive scaffolding",
+   "topic": "Lắng nghe và đồng hành",
+   "def": "Chia nhỏ thông tin, lặp lại thông điệp chính cho người quá tải; “cho mượn” chức năng điều hành.",
+   "show": "Hiện",
+   "example": "Người dân vùng lũ nhắn rối loạn vì mất giấy tờ; người hỗ trợ không gửi danh sách 10 việc mà cùng họ chọn 1 việc quan trọng nhất trong 24 giờ tới và nhắc lại ngắn gọn."
+  },
+  {
+   "vi": "Dựa trên điểm mạnh / Trao quyền",
+   "en": "Strengths-based / Empowerment",
+   "topic": "Lắng nghe và đồng hành",
+   "def": "Giúp thân chủ giành lại quyền kiểm soát qua giảm rào cản, tăng năng lực, tự tin; “quyền lực cùng với”.",
+   "show": "Hiện",
+   "example": "Hỏi “anh/chị đã xoay xở thế nào mấy ngày qua?” và để người dân tham gia họp thôn bàn cách chia hàng cứu trợ và chọn vị trí dựng nhà mới, thay vì cán bộ quyết định thay họ."
+  },
+  {
+   "vi": "Phúc lợi hóa",
+   "en": "Welfarising",
+   "topic": "Lắng nghe và đồng hành",
+   "def": "Coi người chịu thiên tai là người nhận trợ cấp thụ động; cần chống lại.",
+   "show": "Hiện",
+   "example": "Phát quà đồng loạt trước máy quay, gọi người dân là “đối tượng cứu trợ”; nhiều người vốn tự lập cảm thấy ngại, tự ái. Nên hỏi “anh/chị muốn ưu tiên điều gì lúc này?”."
+  },
+  {
+   "vi": "Công bằng xã hội / môi trường",
+   "en": "Social justice / Environmental justice",
+   "topic": "Lắng nghe và đồng hành",
+   "def": "Xã hội: quyền và cơ hội bình đẳng. Môi trường: phân phối công bằng gánh nặng, lợi ích và tham gia có ý nghĩa.",
+   "show": "Hiện",
+   "example": "Hộ nghèo ở khu trũng, ven kênh rạch ô nhiễm hoặc gần bãi rác chịu hậu quả nặng nhất nhưng ít tiếng nói khi bàn phương án tái định cư hay xử lý môi trường."
+  },
+  {
+   "vi": "Không gây hại",
+   "en": "Do No Harm",
+   "topic": "Đạo đức, an toàn, chuyển gửi",
+   "def": "Bảo đảm nhân sự, quy trình, tương tác không gây thêm tổn thương.",
+   "show": "Hiện",
+   "example": "Quay phim, chụp ảnh người dân đang khóc để đăng mạng kêu gọi quyên góp khi chưa được đồng ý có thể làm họ tổn thương thêm; đội hỗ trợ xin phép và bảo mật thông tin cá nhân."
+  },
+  {
+   "vi": "Đánh giá nguy cơ nguy hiểm",
+   "en": "Assessing lethality",
+   "topic": "Đạo đức, an toàn, chuyển gửi",
+   "def": "Kiểm tra ý định tự sát, cấp cứu y tế, bạo lực, trẻ gặp nguy hiểm, nhu cầu đến nơi an toàn.",
+   "show": "Hiện",
+   "example": "Người dùng nhắn “sống nữa cũng chẳng để làm gì” hoặc kể bị chồng bạo hành sau bão: hỏi thẳng, bình tĩnh về ý định và mức độ nguy hiểm; nếu nguy cấp thì hướng dẫn gọi 115 (cấp cứu) hoặc 113 (công an)."
+  },
+  {
+   "vi": "Chuyển gửi / Chuyển gửi ấm",
+   "en": "Referral / Warm referral",
+   "topic": "Đạo đức, an toàn, chuyển gửi",
+   "def": "Bàn giao có chuẩn bị, phối hợp trước tới dịch vụ phù hợp.",
+   "show": "Hiện",
+   "example": "Tình nguyện viên không chỉ đưa số điện thoại mà liên hệ trước (khi người dùng đồng ý) với trạm y tế xã, Hội Phụ nữ hoặc tổng đài 111 nếu liên quan trẻ em, để có người đón tiếp."
+  },
+  {
+   "vi": "Sang chấn thứ cấp",
+   "en": "Vicarious trauma",
+   "topic": "Đạo đức, an toàn, chuyển gửi",
+   "def": "Bị ảnh hưởng do nghe lặp lại câu chuyện sang chấn.",
+   "show": "Hiện",
+   "example": "Tình nguyện viên trực lắng nghe nhiều ngày liền sau bão bắt đầu mất ngủ, mơ thấy những câu chuyện người dân kể và giật mình mỗi khi xem tin lũ."
+  },
+  {
+   "vi": "Kiệt sức trắc ẩn",
+   "en": "Compassion fatigue",
+   "topic": "Đạo đức, an toàn, chuyển gửi",
+   "def": "Giảm khả năng thấu cảm do quá tải cảm xúc kéo dài.",
+   "show": "Hiện",
+   "example": "Cán bộ xã sau nhiều tuần tiếp dân sau bão thấy mình cạn kiệt, nghe ai kể cũng chỉ trả lời chiếu lệ rồi tự trách mình vô cảm."
+  },
+  {
+   "vi": "Cháy sạch năng lượng",
+   "en": "Burnout",
+   "topic": "Đạo đức, an toàn, chuyển gửi",
+   "def": "Hội chứng kiệt quệ mạn tính do áp lực công việc.",
+   "show": "Hiện",
+   "example": "Nhân viên và tình nguyện viên trực ca dài, ngủ ít, chịu áp lực báo cáo kéo dài, dần kiệt sức, mất động lực và muốn bỏ việc."
+  },
+  {
+   "vi": "Giám sát / Tự chăm sóc",
+   "en": "Supervision / Self-care",
+   "topic": "Đạo đức, an toàn, chuyển gửi",
+   "def": "Giám sát trong và sau khi tham gia là chiến lược tự chăm sóc hàng đầu; tổ chức phải tạo cấu trúc hỗ trợ.",
+   "show": "Hiện",
+   "example": "Họp đầu ca và cuối ca, giám sát nhóm, luân phiên ca trực, nghỉ đúng giờ và chủ động nói với đồng đội khi thấy quá tải."
+  }
+ ]
+}
